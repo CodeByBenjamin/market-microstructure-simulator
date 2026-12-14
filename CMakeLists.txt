@@ -1,10 +1,17 @@
 cmake_minimum_required(VERSION 3.28)
 project(MarketSim LANGUAGES CXX)
 
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif()
+
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
+
+set(SFML_BUILD_AUDIO OFF)
+set(SFML_BUILD_NETWORK OFF)
 
 include(FetchContent)
 
@@ -32,16 +39,10 @@ file(GLOB_RECURSE APP_HEADERS CONFIGURE_DEPENDS
 target_sources(MarketSim PRIVATE
     ${APP_SOURCES}
     ${APP_HEADERS}
-    "src/rng.h"
-    "src/NoiseStrategy.h"
-    "src/NoiseStrategy.cpp"
-    "src/FundamentalStrategy.cpp"
-    "src/FundamentalStrategy.h"
-    "src/MomentumStrategy.cpp"
-    "src/SimulationConfig.h"
+)
+
+target_compile_definitions(MarketSim PRIVATE
+    FONT_PATH="${CMAKE_CURRENT_SOURCE_DIR}/fonts/RobotoMono-Regular.ttf"
 )
 
 target_link_libraries(MarketSim PRIVATE SFML::Graphics)
-
-file(COPY "${CMAKE_CURRENT_SOURCE_DIR}/fonts"
-     DESTINATION "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}")

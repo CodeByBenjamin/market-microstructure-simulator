@@ -72,7 +72,7 @@ int main()
     window.setVerticalSyncEnabled(true);
 
     sf::Font font;
-    if (!font.openFromFile("../../../fonts/RobotoMono-Regular.ttf"))
+    if (!font.openFromFile(FONT_PATH))
     {
         std::cerr << "Error loading font!" << std::endl;
         return 1;
